@@ -335008,5 +335008,5159 @@
       "developmentDeltaVsStatusQuo": 0.005719999999999996
     },
     "decision": "EXPLORATORY_CHALLENGER_ONLY"
+  },
+  {
+    "runAt": "2026-12-17T15:38:41.648Z",
+    "dataset": {
+      "count": 30387,
+      "first": "2022-01-25T07:00",
+      "last": "2026-12-17T14:00"
+    },
+    "protocol": {
+      "type": "walk-forward feature ablation and cross-game rule transfer, WFL Classico adapted",
+      "testTargets": 1200,
+      "developmentTargets": 700,
+      "holdoutTargets": 500,
+      "minTraining": 1000,
+      "gameRules": {
+        "main": "10 distinct numbers from 1..20; score exact intersection size, expectation 5",
+        "numerone": "separate 1..20 draw; not blended with main hits",
+        "time": "calendar keys use recorded draw timestamp; all predictions use history strictly before target"
+      },
+      "promotionPolicy": "Rank by raw holdout mean hits versus status quo; an observed positive difference is an exploratory challenger. Do not interpret a single holdout winner as statistically proven; confirm on next untouched rolling block before permanent promotion.",
+      "transferredRules": [
+        "global/recent frequency",
+        "gap and return lifecycle",
+        "transition to following draw",
+        "co-occurrence/pair association",
+        "repeat versus exclude prior-draw numbers",
+        "exact and near-sequence successor analogues",
+        "hour/day-of-week/month conditioning",
+        "intraday micro-trends",
+        "rolling 6h/24h/72h/7d/30d windows",
+        "odd/even and low/high balance"
+      ],
+      "excludedRules": [
+        "VinciCasa order-position transitions and P1-P5 rules do not apply because WFL numbers are an unordered set",
+        "SuperEnalotto six-of-90 combinatorics and 6/6,5/6,4/6 thresholds do not apply",
+        "Numerone remains an independent target"
+      ]
+    },
+    "results": {
+      "statusquo": {
+        "label": "statusquo",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0125,
+          "expected": 5,
+          "delta": 0.0125,
+          "se": 0.03247,
+          "ci95": [
+            4.94886,
+            5.07614
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04143,
+          "expected": 5,
+          "delta": 0.04143,
+          "se": 0.04279,
+          "ci95": [
+            4.95756,
+            5.12529
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.972,
+          "expected": 5,
+          "delta": -0.028,
+          "se": 0.04983,
+          "ci95": [
+            4.87433,
+            5.06967
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0,
+            "se": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "positiveTargets": 0,
+            "negativeTargets": 0,
+            "tiedTargets": 1200
+          },
+          "development": {
+            "meanDelta": 0,
+            "se": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "positiveTargets": 0,
+            "negativeTargets": 0,
+            "tiedTargets": 700
+          },
+          "holdout": {
+            "meanDelta": 0,
+            "se": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "positiveTargets": 0,
+            "negativeTargets": 0,
+            "tiedTargets": 500
+          }
+        },
+        "numerone": {
+          "all": 70,
+          "development": 40,
+          "holdout": 30,
+          "expectedRate": 0.05
+        }
+      },
+      "global": {
+        "label": "global",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.04667,
+          "expected": 5,
+          "delta": 0.04667,
+          "se": 0.03382,
+          "ci95": [
+            4.98039,
+            5.11295
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05429,
+          "expected": 5,
+          "delta": 0.05429,
+          "se": 0.04392,
+          "ci95": [
+            4.9682,
+            5.14037
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.036,
+          "expected": 5,
+          "delta": 0.036,
+          "se": 0.05302,
+          "ci95": [
+            4.93208,
+            5.13992
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.03417,
+            "se": 0.04303,
+            "ci95": [
+              -0.05016,
+              0.1185
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 432,
+            "tiedTargets": 319
+          },
+          "development": {
+            "meanDelta": 0.01286,
+            "se": 0.05652,
+            "ci95": [
+              -0.09792,
+              0.12363
+            ],
+            "positiveTargets": 253,
+            "negativeTargets": 261,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.064,
+            "se": 0.0664,
+            "ci95": [
+              -0.06614,
+              0.19414
+            ],
+            "positiveTargets": 196,
+            "negativeTargets": 171,
+            "tiedTargets": 133
+          }
+        },
+        "numerone": null
+      },
+      "recent3": {
+        "label": "recent3",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00583,
+          "expected": 5,
+          "delta": 0.00583,
+          "se": 0.03182,
+          "ci95": [
+            4.94346,
+            5.0682
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5,
+          "expected": 5,
+          "delta": 0,
+          "se": 0.04153,
+          "ci95": [
+            4.9186,
+            5.0814
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.014,
+          "expected": 5,
+          "delta": 0.014,
+          "se": 0.04956,
+          "ci95": [
+            4.91686,
+            5.11114
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00667,
+            "se": 0.04616,
+            "ci95": [
+              -0.09714,
+              0.08381
+            ],
+            "positiveTargets": 443,
+            "negativeTargets": 461,
+            "tiedTargets": 296
+          },
+          "development": {
+            "meanDelta": -0.04143,
+            "se": 0.06065,
+            "ci95": [
+              -0.1603,
+              0.07744
+            ],
+            "positiveTargets": 254,
+            "negativeTargets": 274,
+            "tiedTargets": 172
+          },
+          "holdout": {
+            "meanDelta": 0.042,
+            "se": 0.07118,
+            "ci95": [
+              -0.09751,
+              0.18151
+            ],
+            "positiveTargets": 189,
+            "negativeTargets": 187,
+            "tiedTargets": 124
+          }
+        },
+        "numerone": null
+      },
+      "recent5": {
+        "label": "recent5",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.9925,
+          "expected": 5,
+          "delta": -0.0075,
+          "se": 0.03234,
+          "ci95": [
+            4.92911,
+            5.05589
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.01286,
+          "expected": 5,
+          "delta": 0.01286,
+          "se": 0.04224,
+          "ci95": [
+            4.93007,
+            5.09564
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.964,
+          "expected": 5,
+          "delta": -0.036,
+          "se": 0.0503,
+          "ci95": [
+            4.8654,
+            5.0626
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.02,
+            "se": 0.04563,
+            "ci95": [
+              -0.10943,
+              0.06943
+            ],
+            "positiveTargets": 434,
+            "negativeTargets": 461,
+            "tiedTargets": 305
+          },
+          "development": {
+            "meanDelta": -0.02857,
+            "se": 0.05952,
+            "ci95": [
+              -0.14523,
+              0.08809
+            ],
+            "positiveTargets": 252,
+            "negativeTargets": 265,
+            "tiedTargets": 183
+          },
+          "holdout": {
+            "meanDelta": -0.008,
+            "se": 0.07112,
+            "ci95": [
+              -0.14739,
+              0.13139
+            ],
+            "positiveTargets": 182,
+            "negativeTargets": 196,
+            "tiedTargets": 122
+          }
+        },
+        "numerone": null
+      },
+      "recent10": {
+        "label": "recent10",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.035,
+          "expected": 5,
+          "delta": 0.035,
+          "se": 0.03399,
+          "ci95": [
+            4.96837,
+            5.10163
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04143,
+          "expected": 5,
+          "delta": 0.04143,
+          "se": 0.04406,
+          "ci95": [
+            4.95507,
+            5.12778
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.026,
+          "expected": 5,
+          "delta": 0.026,
+          "se": 0.05344,
+          "ci95": [
+            4.92125,
+            5.13075
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.0225,
+            "se": 0.0467,
+            "ci95": [
+              -0.06904,
+              0.11404
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 450,
+            "tiedTargets": 301
+          },
+          "development": {
+            "meanDelta": 0,
+            "se": 0.06035,
+            "ci95": [
+              -0.11828,
+              0.11828
+            ],
+            "positiveTargets": 258,
+            "negativeTargets": 257,
+            "tiedTargets": 185
+          },
+          "holdout": {
+            "meanDelta": 0.054,
+            "se": 0.07371,
+            "ci95": [
+              -0.09047,
+              0.19847
+            ],
+            "positiveTargets": 191,
+            "negativeTargets": 193,
+            "tiedTargets": 116
+          }
+        },
+        "numerone": null
+      },
+      "recent20": {
+        "label": "recent20",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.01083,
+          "expected": 5,
+          "delta": 0.01083,
+          "se": 0.03208,
+          "ci95": [
+            4.94795,
+            5.07371
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04286,
+          "expected": 5,
+          "delta": 0.04286,
+          "se": 0.04233,
+          "ci95": [
+            4.95989,
+            5.12582
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.966,
+          "expected": 5,
+          "delta": -0.034,
+          "se": 0.04914,
+          "ci95": [
+            4.86969,
+            5.06231
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00167,
+            "se": 0.04511,
+            "ci95": [
+              -0.09008,
+              0.08675
+            ],
+            "positiveTargets": 443,
+            "negativeTargets": 445,
+            "tiedTargets": 312
+          },
+          "development": {
+            "meanDelta": 0.00143,
+            "se": 0.05948,
+            "ci95": [
+              -0.11515,
+              0.11801
+            ],
+            "positiveTargets": 259,
+            "negativeTargets": 262,
+            "tiedTargets": 179
+          },
+          "holdout": {
+            "meanDelta": -0.006,
+            "se": 0.06926,
+            "ci95": [
+              -0.14176,
+              0.12976
+            ],
+            "positiveTargets": 184,
+            "negativeTargets": 183,
+            "tiedTargets": 133
+          }
+        },
+        "numerone": null
+      },
+      "recent50": {
+        "label": "recent50",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00167,
+          "expected": 5,
+          "delta": 0.00167,
+          "se": 0.03331,
+          "ci95": [
+            4.93639,
+            5.06695
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.97714,
+          "expected": 5,
+          "delta": -0.02286,
+          "se": 0.04368,
+          "ci95": [
+            4.89153,
+            5.06276
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.036,
+          "expected": 5,
+          "delta": 0.036,
+          "se": 0.05149,
+          "ci95": [
+            4.93509,
+            5.13691
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.01083,
+            "se": 0.04575,
+            "ci95": [
+              -0.10049,
+              0.07883
+            ],
+            "positiveTargets": 439,
+            "negativeTargets": 460,
+            "tiedTargets": 301
+          },
+          "development": {
+            "meanDelta": -0.06429,
+            "se": 0.06035,
+            "ci95": [
+              -0.18257,
+              0.054
+            ],
+            "positiveTargets": 241,
+            "negativeTargets": 275,
+            "tiedTargets": 184
+          },
+          "holdout": {
+            "meanDelta": 0.064,
+            "se": 0.07004,
+            "ci95": [
+              -0.07328,
+              0.20128
+            ],
+            "positiveTargets": 198,
+            "negativeTargets": 185,
+            "tiedTargets": 117
+          }
+        },
+        "numerone": null
+      },
+      "recent100": {
+        "label": "recent100",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.02833,
+          "expected": 5,
+          "delta": 0.02833,
+          "se": 0.03317,
+          "ci95": [
+            4.96332,
+            5.09335
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.01857,
+          "expected": 5,
+          "delta": 0.01857,
+          "se": 0.04343,
+          "ci95": [
+            4.93346,
+            5.10369
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.042,
+          "expected": 5,
+          "delta": 0.042,
+          "se": 0.05144,
+          "ci95": [
+            4.94118,
+            5.14282
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.01583,
+            "se": 0.04648,
+            "ci95": [
+              -0.07527,
+              0.10694
+            ],
+            "positiveTargets": 429,
+            "negativeTargets": 480,
+            "tiedTargets": 291
+          },
+          "development": {
+            "meanDelta": -0.02286,
+            "se": 0.05997,
+            "ci95": [
+              -0.1404,
+              0.09468
+            ],
+            "positiveTargets": 242,
+            "negativeTargets": 278,
+            "tiedTargets": 180
+          },
+          "holdout": {
+            "meanDelta": 0.07,
+            "se": 0.07346,
+            "ci95": [
+              -0.07399,
+              0.21399
+            ],
+            "positiveTargets": 187,
+            "negativeTargets": 202,
+            "tiedTargets": 111
+          }
+        },
+        "numerone": null
+      },
+      "recent200": {
+        "label": "recent200",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.04667,
+          "expected": 5,
+          "delta": 0.04667,
+          "se": 0.03378,
+          "ci95": [
+            4.98047,
+            5.11287
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.03,
+          "expected": 5,
+          "delta": 0.03,
+          "se": 0.04426,
+          "ci95": [
+            4.94326,
+            5.11674
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.07,
+          "expected": 5,
+          "delta": 0.07,
+          "se": 0.0523,
+          "ci95": [
+            4.96748,
+            5.17252
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.03417,
+            "se": 0.0467,
+            "ci95": [
+              -0.05736,
+              0.12569
+            ],
+            "positiveTargets": 466,
+            "negativeTargets": 428,
+            "tiedTargets": 306
+          },
+          "development": {
+            "meanDelta": -0.01143,
+            "se": 0.06075,
+            "ci95": [
+              -0.1305,
+              0.10765
+            ],
+            "positiveTargets": 263,
+            "negativeTargets": 255,
+            "tiedTargets": 182
+          },
+          "holdout": {
+            "meanDelta": 0.098,
+            "se": 0.07296,
+            "ci95": [
+              -0.04501,
+              0.24101
+            ],
+            "positiveTargets": 203,
+            "negativeTargets": 173,
+            "tiedTargets": 124
+          }
+        },
+        "numerone": null
+      },
+      "recent500": {
+        "label": "recent500",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0125,
+          "expected": 5,
+          "delta": 0.0125,
+          "se": 0.03346,
+          "ci95": [
+            4.94692,
+            5.07808
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.97429,
+          "expected": 5,
+          "delta": -0.02571,
+          "se": 0.04344,
+          "ci95": [
+            4.88913,
+            5.05944
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.066,
+          "expected": 5,
+          "delta": 0.066,
+          "se": 0.05239,
+          "ci95": [
+            4.96331,
+            5.16869
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0,
+            "se": 0.04494,
+            "ci95": [
+              -0.08809,
+              0.08809
+            ],
+            "positiveTargets": 450,
+            "negativeTargets": 466,
+            "tiedTargets": 284
+          },
+          "development": {
+            "meanDelta": -0.06714,
+            "se": 0.0588,
+            "ci95": [
+              -0.18239,
+              0.04811
+            ],
+            "positiveTargets": 247,
+            "negativeTargets": 274,
+            "tiedTargets": 179
+          },
+          "holdout": {
+            "meanDelta": 0.094,
+            "se": 0.06954,
+            "ci95": [
+              -0.0423,
+              0.2303
+            ],
+            "positiveTargets": 203,
+            "negativeTargets": 192,
+            "tiedTargets": 105
+          }
+        },
+        "numerone": null
+      },
+      "globalRecent50": {
+        "label": "globalRecent50",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.035,
+          "expected": 5,
+          "delta": 0.035,
+          "se": 0.03379,
+          "ci95": [
+            4.96878,
+            5.10122
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04429,
+          "expected": 5,
+          "delta": 0.04429,
+          "se": 0.04387,
+          "ci95": [
+            4.9583,
+            5.13027
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.022,
+          "expected": 5,
+          "delta": 0.022,
+          "se": 0.053,
+          "ci95": [
+            4.91813,
+            5.12587
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.0225,
+            "se": 0.04329,
+            "ci95": [
+              -0.06235,
+              0.10735
+            ],
+            "positiveTargets": 446,
+            "negativeTargets": 435,
+            "tiedTargets": 319
+          },
+          "development": {
+            "meanDelta": 0.00286,
+            "se": 0.05672,
+            "ci95": [
+              -0.10831,
+              0.11402
+            ],
+            "positiveTargets": 251,
+            "negativeTargets": 262,
+            "tiedTargets": 187
+          },
+          "holdout": {
+            "meanDelta": 0.05,
+            "se": 0.06705,
+            "ci95": [
+              -0.08142,
+              0.18142
+            ],
+            "positiveTargets": 195,
+            "negativeTargets": 173,
+            "tiedTargets": 132
+          }
+        },
+        "numerone": null
+      },
+      "delayOverdue": {
+        "label": "delayOverdue",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.93083,
+          "expected": 5,
+          "delta": -0.06917,
+          "se": 0.03324,
+          "ci95": [
+            4.86569,
+            4.99597
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94143,
+          "expected": 5,
+          "delta": -0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.85725,
+            5.02561
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.916,
+          "expected": 5,
+          "delta": -0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.81319,
+            5.01881
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.08167,
+            "se": 0.04698,
+            "ci95": [
+              -0.17375,
+              0.01042
+            ],
+            "positiveTargets": 428,
+            "negativeTargets": 481,
+            "tiedTargets": 291
+          },
+          "development": {
+            "meanDelta": -0.1,
+            "se": 0.06174,
+            "ci95": [
+              -0.22101,
+              0.02101
+            ],
+            "positiveTargets": 245,
+            "negativeTargets": 285,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": -0.056,
+            "se": 0.07247,
+            "ci95": [
+              -0.19805,
+              0.08605
+            ],
+            "positiveTargets": 183,
+            "negativeTargets": 196,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "delayRecent": {
+        "label": "delayRecent",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.06917,
+          "expected": 5,
+          "delta": 0.06917,
+          "se": 0.03324,
+          "ci95": [
+            5.00403,
+            5.13431
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05857,
+          "expected": 5,
+          "delta": 0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.97439,
+            5.14275
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.084,
+          "expected": 5,
+          "delta": 0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.98119,
+            5.18681
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.05667,
+            "se": 0.04594,
+            "ci95": [
+              -0.03337,
+              0.1467
+            ],
+            "positiveTargets": 458,
+            "negativeTargets": 429,
+            "tiedTargets": 313
+          },
+          "development": {
+            "meanDelta": 0.01714,
+            "se": 0.05949,
+            "ci95": [
+              -0.09946,
+              0.13375
+            ],
+            "positiveTargets": 265,
+            "negativeTargets": 249,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.112,
+            "se": 0.07223,
+            "ci95": [
+              -0.02957,
+              0.25357
+            ],
+            "positiveTargets": 193,
+            "negativeTargets": 180,
+            "tiedTargets": 127
+          }
+        },
+        "numerone": null
+      },
+      "delayVsExpected": {
+        "label": "delayVsExpected",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.93083,
+          "expected": 5,
+          "delta": -0.06917,
+          "se": 0.03324,
+          "ci95": [
+            4.86569,
+            4.99597
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94143,
+          "expected": 5,
+          "delta": -0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.85725,
+            5.02561
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.916,
+          "expected": 5,
+          "delta": -0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.81319,
+            5.01881
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.08167,
+            "se": 0.04698,
+            "ci95": [
+              -0.17375,
+              0.01042
+            ],
+            "positiveTargets": 428,
+            "negativeTargets": 481,
+            "tiedTargets": 291
+          },
+          "development": {
+            "meanDelta": -0.1,
+            "se": 0.06174,
+            "ci95": [
+              -0.22101,
+              0.02101
+            ],
+            "positiveTargets": 245,
+            "negativeTargets": 285,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": -0.056,
+            "se": 0.07247,
+            "ci95": [
+              -0.19805,
+              0.08605
+            ],
+            "positiveTargets": 183,
+            "negativeTargets": 196,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "coldGlobal": {
+        "label": "coldGlobal",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.95333,
+          "expected": 5,
+          "delta": -0.04667,
+          "se": 0.03371,
+          "ci95": [
+            4.88725,
+            5.01941
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94571,
+          "expected": 5,
+          "delta": -0.05429,
+          "se": 0.04369,
+          "ci95": [
+            4.86008,
+            5.03134
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.964,
+          "expected": 5,
+          "delta": -0.036,
+          "se": 0.05302,
+          "ci95": [
+            4.86008,
+            5.06792
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.05917,
+            "se": 0.0503,
+            "ci95": [
+              -0.15776,
+              0.03943
+            ],
+            "positiveTargets": 450,
+            "negativeTargets": 479,
+            "tiedTargets": 271
+          },
+          "development": {
+            "meanDelta": -0.09571,
+            "se": 0.06546,
+            "ci95": [
+              -0.22401,
+              0.03259
+            ],
+            "positiveTargets": 248,
+            "negativeTargets": 294,
+            "tiedTargets": 158
+          },
+          "holdout": {
+            "meanDelta": -0.008,
+            "se": 0.07861,
+            "ci95": [
+              -0.16208,
+              0.14608
+            ],
+            "positiveTargets": 202,
+            "negativeTargets": 185,
+            "tiedTargets": 113
+          }
+        },
+        "numerone": null
+      },
+      "trendUp20": {
+        "label": "trendUp20",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.01417,
+          "expected": 5,
+          "delta": 0.01417,
+          "se": 0.03225,
+          "ci95": [
+            4.95095,
+            5.07738
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04571,
+          "expected": 5,
+          "delta": 0.04571,
+          "se": 0.04164,
+          "ci95": [
+            4.96409,
+            5.12734
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.97,
+          "expected": 5,
+          "delta": -0.03,
+          "se": 0.05091,
+          "ci95": [
+            4.87022,
+            5.06978
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.00167,
+            "se": 0.04613,
+            "ci95": [
+              -0.08875,
+              0.09209
+            ],
+            "positiveTargets": 447,
+            "negativeTargets": 444,
+            "tiedTargets": 309
+          },
+          "development": {
+            "meanDelta": 0.00429,
+            "se": 0.05992,
+            "ci95": [
+              -0.11316,
+              0.12174
+            ],
+            "positiveTargets": 257,
+            "negativeTargets": 255,
+            "tiedTargets": 188
+          },
+          "holdout": {
+            "meanDelta": -0.002,
+            "se": 0.07232,
+            "ci95": [
+              -0.14375,
+              0.13975
+            ],
+            "positiveTargets": 190,
+            "negativeTargets": 189,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "trendDown20": {
+        "label": "trendDown20",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00083,
+          "expected": 5,
+          "delta": 0.00083,
+          "se": 0.03285,
+          "ci95": [
+            4.93644,
+            5.06523
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94857,
+          "expected": 5,
+          "delta": -0.05143,
+          "se": 0.04332,
+          "ci95": [
+            4.86367,
+            5.03347
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.074,
+          "expected": 5,
+          "delta": 0.074,
+          "se": 0.05026,
+          "ci95": [
+            4.97549,
+            5.17251
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.01167,
+            "se": 0.04631,
+            "ci95": [
+              -0.10244,
+              0.0791
+            ],
+            "positiveTargets": 440,
+            "negativeTargets": 466,
+            "tiedTargets": 294
+          },
+          "development": {
+            "meanDelta": -0.09286,
+            "se": 0.06064,
+            "ci95": [
+              -0.2117,
+              0.02599
+            ],
+            "positiveTargets": 246,
+            "negativeTargets": 285,
+            "tiedTargets": 169
+          },
+          "holdout": {
+            "meanDelta": 0.102,
+            "se": 0.07151,
+            "ci95": [
+              -0.03816,
+              0.24216
+            ],
+            "positiveTargets": 194,
+            "negativeTargets": 181,
+            "tiedTargets": 125
+          }
+        },
+        "numerone": null
+      },
+      "streak": {
+        "label": "streak",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.06917,
+          "expected": 5,
+          "delta": 0.06917,
+          "se": 0.03324,
+          "ci95": [
+            5.00403,
+            5.13431
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05857,
+          "expected": 5,
+          "delta": 0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.97439,
+            5.14275
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.084,
+          "expected": 5,
+          "delta": 0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.98119,
+            5.18681
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.05667,
+            "se": 0.04594,
+            "ci95": [
+              -0.03337,
+              0.1467
+            ],
+            "positiveTargets": 458,
+            "negativeTargets": 429,
+            "tiedTargets": 313
+          },
+          "development": {
+            "meanDelta": 0.01714,
+            "se": 0.05949,
+            "ci95": [
+              -0.09946,
+              0.13375
+            ],
+            "positiveTargets": 265,
+            "negativeTargets": 249,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.112,
+            "se": 0.07223,
+            "ci95": [
+              -0.02957,
+              0.25357
+            ],
+            "positiveTargets": 193,
+            "negativeTargets": 180,
+            "tiedTargets": 127
+          }
+        },
+        "numerone": null
+      },
+      "antiStreak": {
+        "label": "antiStreak",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.93083,
+          "expected": 5,
+          "delta": -0.06917,
+          "se": 0.03324,
+          "ci95": [
+            4.86569,
+            4.99597
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94143,
+          "expected": 5,
+          "delta": -0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.85725,
+            5.02561
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.916,
+          "expected": 5,
+          "delta": -0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.81319,
+            5.01881
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.08167,
+            "se": 0.04698,
+            "ci95": [
+              -0.17375,
+              0.01042
+            ],
+            "positiveTargets": 428,
+            "negativeTargets": 481,
+            "tiedTargets": 291
+          },
+          "development": {
+            "meanDelta": -0.1,
+            "se": 0.06174,
+            "ci95": [
+              -0.22101,
+              0.02101
+            ],
+            "positiveTargets": 245,
+            "negativeTargets": 285,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": -0.056,
+            "se": 0.07247,
+            "ci95": [
+              -0.19805,
+              0.08605
+            ],
+            "positiveTargets": 183,
+            "negativeTargets": 196,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "transition": {
+        "label": "transition",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00333,
+          "expected": 5,
+          "delta": 0.00333,
+          "se": 0.03343,
+          "ci95": [
+            4.93781,
+            5.06886
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.93857,
+          "expected": 5,
+          "delta": -0.06143,
+          "se": 0.04462,
+          "ci95": [
+            4.85111,
+            5.02604
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.094,
+          "expected": 5,
+          "delta": 0.094,
+          "se": 0.05011,
+          "ci95": [
+            4.99578,
+            5.19222
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00917,
+            "se": 0.0472,
+            "ci95": [
+              -0.10167,
+              0.08334
+            ],
+            "positiveTargets": 457,
+            "negativeTargets": 453,
+            "tiedTargets": 290
+          },
+          "development": {
+            "meanDelta": -0.10286,
+            "se": 0.0618,
+            "ci95": [
+              -0.22398,
+              0.01827
+            ],
+            "positiveTargets": 248,
+            "negativeTargets": 282,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": 0.122,
+            "se": 0.07278,
+            "ci95": [
+              -0.02065,
+              0.26465
+            ],
+            "positiveTargets": 209,
+            "negativeTargets": 171,
+            "tiedTargets": 120
+          }
+        },
+        "numerone": null
+      },
+      "pairGlobal": {
+        "label": "pairGlobal",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.96583,
+          "expected": 5,
+          "delta": -0.03417,
+          "se": 0.03349,
+          "ci95": [
+            4.9002,
+            5.03147
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.98286,
+          "expected": 5,
+          "delta": -0.01714,
+          "se": 0.04298,
+          "ci95": [
+            4.89862,
+            5.06709
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.942,
+          "expected": 5,
+          "delta": -0.058,
+          "se": 0.05332,
+          "ci95": [
+            4.83749,
+            5.04651
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.04667,
+            "se": 0.04632,
+            "ci95": [
+              -0.13746,
+              0.04413
+            ],
+            "positiveTargets": 440,
+            "negativeTargets": 479,
+            "tiedTargets": 281
+          },
+          "development": {
+            "meanDelta": -0.05857,
+            "se": 0.0612,
+            "ci95": [
+              -0.17852,
+              0.06138
+            ],
+            "positiveTargets": 256,
+            "negativeTargets": 284,
+            "tiedTargets": 160
+          },
+          "holdout": {
+            "meanDelta": -0.03,
+            "se": 0.07091,
+            "ci95": [
+              -0.16898,
+              0.10898
+            ],
+            "positiveTargets": 184,
+            "negativeTargets": 195,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "pairRecent": {
+        "label": "pairRecent",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.02583,
+          "expected": 5,
+          "delta": 0.02583,
+          "se": 0.03322,
+          "ci95": [
+            4.96071,
+            5.09095
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.01,
+          "expected": 5,
+          "delta": 0.01,
+          "se": 0.04367,
+          "ci95": [
+            4.92442,
+            5.09558
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.048,
+          "expected": 5,
+          "delta": 0.048,
+          "se": 0.05123,
+          "ci95": [
+            4.94759,
+            5.14841
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.01333,
+            "se": 0.0466,
+            "ci95": [
+              -0.07799,
+              0.10466
+            ],
+            "positiveTargets": 427,
+            "negativeTargets": 477,
+            "tiedTargets": 296
+          },
+          "development": {
+            "meanDelta": -0.03143,
+            "se": 0.06034,
+            "ci95": [
+              -0.14969,
+              0.08683
+            ],
+            "positiveTargets": 240,
+            "negativeTargets": 277,
+            "tiedTargets": 183
+          },
+          "holdout": {
+            "meanDelta": 0.076,
+            "se": 0.07326,
+            "ci95": [
+              -0.06759,
+              0.21959
+            ],
+            "positiveTargets": 187,
+            "negativeTargets": 200,
+            "tiedTargets": 113
+          }
+        },
+        "numerone": null
+      },
+      "analog8": {
+        "label": "analog8",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.06917,
+          "expected": 5,
+          "delta": 0.06917,
+          "se": 0.03363,
+          "ci95": [
+            5.00325,
+            5.13508
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.03857,
+          "expected": 5,
+          "delta": 0.03857,
+          "se": 0.04575,
+          "ci95": [
+            4.94891,
+            5.12823
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.112,
+          "expected": 5,
+          "delta": 0.112,
+          "se": 0.04911,
+          "ci95": [
+            5.01575,
+            5.20825
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.05667,
+            "se": 0.04672,
+            "ci95": [
+              -0.0349,
+              0.14823
+            ],
+            "positiveTargets": 461,
+            "negativeTargets": 458,
+            "tiedTargets": 281
+          },
+          "development": {
+            "meanDelta": -0.00286,
+            "se": 0.06348,
+            "ci95": [
+              -0.12729,
+              0.12157
+            ],
+            "positiveTargets": 265,
+            "negativeTargets": 283,
+            "tiedTargets": 152
+          },
+          "holdout": {
+            "meanDelta": 0.14,
+            "se": 0.06825,
+            "ci95": [
+              0.00623,
+              0.27377
+            ],
+            "positiveTargets": 196,
+            "negativeTargets": 175,
+            "tiedTargets": 129
+          }
+        },
+        "numerone": null
+      },
+      "analog9": {
+        "label": "analog9",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00167,
+          "expected": 5,
+          "delta": 0.00167,
+          "se": 0.03417,
+          "ci95": [
+            4.93469,
+            5.06864
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.01714,
+          "expected": 5,
+          "delta": 0.01714,
+          "se": 0.04601,
+          "ci95": [
+            4.92696,
+            5.10732
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.98,
+          "expected": 5,
+          "delta": -0.02,
+          "se": 0.0508,
+          "ci95": [
+            4.88044,
+            5.07956
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.01083,
+            "se": 0.04737,
+            "ci95": [
+              -0.10368,
+              0.08202
+            ],
+            "positiveTargets": 468,
+            "negativeTargets": 463,
+            "tiedTargets": 269
+          },
+          "development": {
+            "meanDelta": -0.02429,
+            "se": 0.06314,
+            "ci95": [
+              -0.14804,
+              0.09947
+            ],
+            "positiveTargets": 272,
+            "negativeTargets": 271,
+            "tiedTargets": 157
+          },
+          "holdout": {
+            "meanDelta": 0.008,
+            "se": 0.07157,
+            "ci95": [
+              -0.13228,
+              0.14828
+            ],
+            "positiveTargets": 196,
+            "negativeTargets": 192,
+            "tiedTargets": 112
+          }
+        },
+        "numerone": null
+      },
+      "analog10": {
+        "label": "analog10",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.9675,
+          "expected": 5,
+          "delta": -0.0325,
+          "se": 0.03292,
+          "ci95": [
+            4.90297,
+            5.03203
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94,
+          "expected": 5,
+          "delta": -0.06,
+          "se": 0.04278,
+          "ci95": [
+            4.85615,
+            5.02385
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.006,
+          "expected": 5,
+          "delta": 0.006,
+          "se": 0.05155,
+          "ci95": [
+            4.90497,
+            5.10703
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.045,
+            "se": 0.04535,
+            "ci95": [
+              -0.13389,
+              0.04389
+            ],
+            "positiveTargets": 429,
+            "negativeTargets": 461,
+            "tiedTargets": 310
+          },
+          "development": {
+            "meanDelta": -0.10143,
+            "se": 0.05922,
+            "ci95": [
+              -0.21749,
+              0.01464
+            ],
+            "positiveTargets": 249,
+            "negativeTargets": 272,
+            "tiedTargets": 179
+          },
+          "holdout": {
+            "meanDelta": 0.034,
+            "se": 0.07045,
+            "ci95": [
+              -0.10409,
+              0.17209
+            ],
+            "positiveTargets": 180,
+            "negativeTargets": 189,
+            "tiedTargets": 131
+          }
+        },
+        "numerone": null
+      },
+      "repeat2": {
+        "label": "repeat2",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.04667,
+          "expected": 5,
+          "delta": 0.04667,
+          "se": 0.03382,
+          "ci95": [
+            4.98039,
+            5.11295
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05429,
+          "expected": 5,
+          "delta": 0.05429,
+          "se": 0.04392,
+          "ci95": [
+            4.9682,
+            5.14037
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.036,
+          "expected": 5,
+          "delta": 0.036,
+          "se": 0.05302,
+          "ci95": [
+            4.93208,
+            5.13992
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.03417,
+            "se": 0.04303,
+            "ci95": [
+              -0.05016,
+              0.1185
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 432,
+            "tiedTargets": 319
+          },
+          "development": {
+            "meanDelta": 0.01286,
+            "se": 0.05652,
+            "ci95": [
+              -0.09792,
+              0.12363
+            ],
+            "positiveTargets": 253,
+            "negativeTargets": 261,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.064,
+            "se": 0.0664,
+            "ci95": [
+              -0.06614,
+              0.19414
+            ],
+            "positiveTargets": 196,
+            "negativeTargets": 171,
+            "tiedTargets": 133
+          }
+        },
+        "numerone": null
+      },
+      "repeat4": {
+        "label": "repeat4",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.04083,
+          "expected": 5,
+          "delta": 0.04083,
+          "se": 0.03381,
+          "ci95": [
+            4.97456,
+            5.10711
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04571,
+          "expected": 5,
+          "delta": 0.04571,
+          "se": 0.04398,
+          "ci95": [
+            4.95951,
+            5.13192
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.034,
+          "expected": 5,
+          "delta": 0.034,
+          "se": 0.05291,
+          "ci95": [
+            4.9303,
+            5.1377
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.02833,
+            "se": 0.04309,
+            "ci95": [
+              -0.05612,
+              0.11278
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 438,
+            "tiedTargets": 313
+          },
+          "development": {
+            "meanDelta": 0.00429,
+            "se": 0.05648,
+            "ci95": [
+              -0.10642,
+              0.11499
+            ],
+            "positiveTargets": 252,
+            "negativeTargets": 263,
+            "tiedTargets": 185
+          },
+          "holdout": {
+            "meanDelta": 0.062,
+            "se": 0.06667,
+            "ci95": [
+              -0.06868,
+              0.19268
+            ],
+            "positiveTargets": 197,
+            "negativeTargets": 175,
+            "tiedTargets": 128
+          }
+        },
+        "numerone": null
+      },
+      "repeat6": {
+        "label": "repeat6",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.03667,
+          "expected": 5,
+          "delta": 0.03667,
+          "se": 0.03316,
+          "ci95": [
+            4.97167,
+            5.10167
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.02571,
+          "expected": 5,
+          "delta": 0.02571,
+          "se": 0.04377,
+          "ci95": [
+            4.93992,
+            5.11151
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.052,
+          "expected": 5,
+          "delta": 0.052,
+          "se": 0.05083,
+          "ci95": [
+            4.95237,
+            5.15163
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.02417,
+            "se": 0.04272,
+            "ci95": [
+              -0.05957,
+              0.10791
+            ],
+            "positiveTargets": 447,
+            "negativeTargets": 426,
+            "tiedTargets": 327
+          },
+          "development": {
+            "meanDelta": -0.01571,
+            "se": 0.05677,
+            "ci95": [
+              -0.12698,
+              0.09555
+            ],
+            "positiveTargets": 247,
+            "negativeTargets": 262,
+            "tiedTargets": 191
+          },
+          "holdout": {
+            "meanDelta": 0.08,
+            "se": 0.06477,
+            "ci95": [
+              -0.04696,
+              0.20696
+            ],
+            "positiveTargets": 200,
+            "negativeTargets": 164,
+            "tiedTargets": 136
+          }
+        },
+        "numerone": null
+      },
+      "repeat8": {
+        "label": "repeat8",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.06667,
+          "expected": 5,
+          "delta": 0.06667,
+          "se": 0.03418,
+          "ci95": [
+            4.99968,
+            5.13365
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.03714,
+          "expected": 5,
+          "delta": 0.03714,
+          "se": 0.0439,
+          "ci95": [
+            4.9511,
+            5.12319
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.108,
+          "expected": 5,
+          "delta": 0.108,
+          "se": 0.05432,
+          "ci95": [
+            5.00153,
+            5.21447
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.05417,
+            "se": 0.04517,
+            "ci95": [
+              -0.03436,
+              0.1427
+            ],
+            "positiveTargets": 477,
+            "negativeTargets": 445,
+            "tiedTargets": 278
+          },
+          "development": {
+            "meanDelta": -0.00429,
+            "se": 0.05875,
+            "ci95": [
+              -0.11944,
+              0.11087
+            ],
+            "positiveTargets": 269,
+            "negativeTargets": 260,
+            "tiedTargets": 171
+          },
+          "holdout": {
+            "meanDelta": 0.136,
+            "se": 0.07052,
+            "ci95": [
+              -0.00222,
+              0.27422
+            ],
+            "positiveTargets": 208,
+            "negativeTargets": 185,
+            "tiedTargets": 107
+          }
+        },
+        "numerone": null
+      },
+      "repeat10": {
+        "label": "repeat10",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.06917,
+          "expected": 5,
+          "delta": 0.06917,
+          "se": 0.03324,
+          "ci95": [
+            5.00403,
+            5.13431
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05857,
+          "expected": 5,
+          "delta": 0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.97439,
+            5.14275
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.084,
+          "expected": 5,
+          "delta": 0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.98119,
+            5.18681
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.05667,
+            "se": 0.04594,
+            "ci95": [
+              -0.03337,
+              0.1467
+            ],
+            "positiveTargets": 458,
+            "negativeTargets": 429,
+            "tiedTargets": 313
+          },
+          "development": {
+            "meanDelta": 0.01714,
+            "se": 0.05949,
+            "ci95": [
+              -0.09946,
+              0.13375
+            ],
+            "positiveTargets": 265,
+            "negativeTargets": 249,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.112,
+            "se": 0.07223,
+            "ci95": [
+              -0.02957,
+              0.25357
+            ],
+            "positiveTargets": 193,
+            "negativeTargets": 180,
+            "tiedTargets": 127
+          }
+        },
+        "numerone": null
+      },
+      "exclude2": {
+        "label": "exclude2",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.04667,
+          "expected": 5,
+          "delta": 0.04667,
+          "se": 0.03382,
+          "ci95": [
+            4.98039,
+            5.11295
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05429,
+          "expected": 5,
+          "delta": 0.05429,
+          "se": 0.04392,
+          "ci95": [
+            4.9682,
+            5.14037
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.036,
+          "expected": 5,
+          "delta": 0.036,
+          "se": 0.05302,
+          "ci95": [
+            4.93208,
+            5.13992
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.03417,
+            "se": 0.04303,
+            "ci95": [
+              -0.05016,
+              0.1185
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 432,
+            "tiedTargets": 319
+          },
+          "development": {
+            "meanDelta": 0.01286,
+            "se": 0.05652,
+            "ci95": [
+              -0.09792,
+              0.12363
+            ],
+            "positiveTargets": 253,
+            "negativeTargets": 261,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.064,
+            "se": 0.0664,
+            "ci95": [
+              -0.06614,
+              0.19414
+            ],
+            "positiveTargets": 196,
+            "negativeTargets": 171,
+            "tiedTargets": 133
+          }
+        },
+        "numerone": null
+      },
+      "exclude4": {
+        "label": "exclude4",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0525,
+          "expected": 5,
+          "delta": 0.0525,
+          "se": 0.03368,
+          "ci95": [
+            4.9865,
+            5.1185
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.06857,
+          "expected": 5,
+          "delta": 0.06857,
+          "se": 0.04389,
+          "ci95": [
+            4.98254,
+            5.1546
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.03,
+          "expected": 5,
+          "delta": 0.03,
+          "se": 0.05253,
+          "ci95": [
+            4.92704,
+            5.13296
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.04,
+            "se": 0.04306,
+            "ci95": [
+              -0.0444,
+              0.1244
+            ],
+            "positiveTargets": 448,
+            "negativeTargets": 435,
+            "tiedTargets": 317
+          },
+          "development": {
+            "meanDelta": 0.02714,
+            "se": 0.05665,
+            "ci95": [
+              -0.0839,
+              0.13818
+            ],
+            "positiveTargets": 256,
+            "negativeTargets": 264,
+            "tiedTargets": 180
+          },
+          "holdout": {
+            "meanDelta": 0.058,
+            "se": 0.06632,
+            "ci95": [
+              -0.07198,
+              0.18798
+            ],
+            "positiveTargets": 192,
+            "negativeTargets": 171,
+            "tiedTargets": 137
+          }
+        },
+        "numerone": null
+      },
+      "exclude6": {
+        "label": "exclude6",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.01833,
+          "expected": 5,
+          "delta": 0.01833,
+          "se": 0.03313,
+          "ci95": [
+            4.95339,
+            5.08328
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.01429,
+          "expected": 5,
+          "delta": 0.01429,
+          "se": 0.04284,
+          "ci95": [
+            4.93033,
+            5.09825
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.024,
+          "expected": 5,
+          "delta": 0.024,
+          "se": 0.05227,
+          "ci95": [
+            4.92155,
+            5.12645
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.00583,
+            "se": 0.04305,
+            "ci95": [
+              -0.07855,
+              0.09022
+            ],
+            "positiveTargets": 419,
+            "negativeTargets": 440,
+            "tiedTargets": 341
+          },
+          "development": {
+            "meanDelta": -0.02714,
+            "se": 0.05647,
+            "ci95": [
+              -0.13783,
+              0.08354
+            ],
+            "positiveTargets": 241,
+            "negativeTargets": 269,
+            "tiedTargets": 190
+          },
+          "holdout": {
+            "meanDelta": 0.052,
+            "se": 0.06654,
+            "ci95": [
+              -0.07842,
+              0.18242
+            ],
+            "positiveTargets": 178,
+            "negativeTargets": 171,
+            "tiedTargets": 151
+          }
+        },
+        "numerone": null
+      },
+      "exclude8": {
+        "label": "exclude8",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.9875,
+          "expected": 5,
+          "delta": -0.0125,
+          "se": 0.03275,
+          "ci95": [
+            4.92332,
+            5.05168
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.96286,
+          "expected": 5,
+          "delta": -0.03714,
+          "se": 0.04282,
+          "ci95": [
+            4.87894,
+            5.04678
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.022,
+          "expected": 5,
+          "delta": 0.022,
+          "se": 0.05084,
+          "ci95": [
+            4.92236,
+            5.12164
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.025,
+            "se": 0.04428,
+            "ci95": [
+              -0.11179,
+              0.06179
+            ],
+            "positiveTargets": 442,
+            "negativeTargets": 464,
+            "tiedTargets": 294
+          },
+          "development": {
+            "meanDelta": -0.07857,
+            "se": 0.05762,
+            "ci95": [
+              -0.19151,
+              0.03437
+            ],
+            "positiveTargets": 251,
+            "negativeTargets": 276,
+            "tiedTargets": 173
+          },
+          "holdout": {
+            "meanDelta": 0.05,
+            "se": 0.06911,
+            "ci95": [
+              -0.08546,
+              0.18546
+            ],
+            "positiveTargets": 191,
+            "negativeTargets": 188,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "exclude10": {
+        "label": "exclude10",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.93083,
+          "expected": 5,
+          "delta": -0.06917,
+          "se": 0.03324,
+          "ci95": [
+            4.86569,
+            4.99597
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.94143,
+          "expected": 5,
+          "delta": -0.05857,
+          "se": 0.04295,
+          "ci95": [
+            4.85725,
+            5.02561
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.916,
+          "expected": 5,
+          "delta": -0.084,
+          "se": 0.05245,
+          "ci95": [
+            4.81319,
+            5.01881
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.08167,
+            "se": 0.04698,
+            "ci95": [
+              -0.17375,
+              0.01042
+            ],
+            "positiveTargets": 428,
+            "negativeTargets": 481,
+            "tiedTargets": 291
+          },
+          "development": {
+            "meanDelta": -0.1,
+            "se": 0.06174,
+            "ci95": [
+              -0.22101,
+              0.02101
+            ],
+            "positiveTargets": 245,
+            "negativeTargets": 285,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": -0.056,
+            "se": 0.07247,
+            "ci95": [
+              -0.19805,
+              0.08605
+            ],
+            "positiveTargets": 183,
+            "negativeTargets": 196,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "lifecycle": {
+        "label": "lifecycle",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00667,
+          "expected": 5,
+          "delta": 0.00667,
+          "se": 0.0324,
+          "ci95": [
+            4.94317,
+            5.07016
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04,
+          "expected": 5,
+          "delta": 0.04,
+          "se": 0.04296,
+          "ci95": [
+            4.95581,
+            5.12419
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.96,
+          "expected": 5,
+          "delta": -0.04,
+          "se": 0.04925,
+          "ci95": [
+            4.86347,
+            5.05653
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00583,
+            "se": 0.04515,
+            "ci95": [
+              -0.09433,
+              0.08266
+            ],
+            "positiveTargets": 446,
+            "negativeTargets": 450,
+            "tiedTargets": 304
+          },
+          "development": {
+            "meanDelta": -0.00143,
+            "se": 0.05934,
+            "ci95": [
+              -0.11774,
+              0.11488
+            ],
+            "positiveTargets": 255,
+            "negativeTargets": 261,
+            "tiedTargets": 184
+          },
+          "holdout": {
+            "meanDelta": -0.012,
+            "se": 0.06964,
+            "ci95": [
+              -0.14849,
+              0.12449
+            ],
+            "positiveTargets": 191,
+            "negativeTargets": 189,
+            "tiedTargets": 120
+          }
+        },
+        "numerone": null
+      },
+      "returnAfterAbsent": {
+        "label": "returnAfterAbsent",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00667,
+          "expected": 5,
+          "delta": 0.00667,
+          "se": 0.0324,
+          "ci95": [
+            4.94317,
+            5.07016
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.05571,
+          "expected": 5,
+          "delta": 0.05571,
+          "se": 0.04257,
+          "ci95": [
+            4.97227,
+            5.13916
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.938,
+          "expected": 5,
+          "delta": -0.062,
+          "se": 0.04981,
+          "ci95": [
+            4.84037,
+            5.03563
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00583,
+            "se": 0.04512,
+            "ci95": [
+              -0.09427,
+              0.0826
+            ],
+            "positiveTargets": 437,
+            "negativeTargets": 443,
+            "tiedTargets": 320
+          },
+          "development": {
+            "meanDelta": 0.01429,
+            "se": 0.05932,
+            "ci95": [
+              -0.10198,
+              0.13056
+            ],
+            "positiveTargets": 260,
+            "negativeTargets": 253,
+            "tiedTargets": 187
+          },
+          "holdout": {
+            "meanDelta": -0.034,
+            "se": 0.06954,
+            "ci95": [
+              -0.17029,
+              0.10229
+            ],
+            "positiveTargets": 177,
+            "negativeTargets": 190,
+            "tiedTargets": 133
+          }
+        },
+        "numerone": null
+      },
+      "balancedOddEven": {
+        "label": "balancedOddEven",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.04667,
+          "expected": 5,
+          "delta": 0.04667,
+          "se": 0.03376,
+          "ci95": [
+            4.98051,
+            5.11283
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.03571,
+          "expected": 5,
+          "delta": 0.03571,
+          "se": 0.04439,
+          "ci95": [
+            4.94871,
+            5.12272
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.062,
+          "expected": 5,
+          "delta": 0.062,
+          "se": 0.05202,
+          "ci95": [
+            4.96005,
+            5.16395
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.03417,
+            "se": 0.04359,
+            "ci95": [
+              -0.05127,
+              0.1196
+            ],
+            "positiveTargets": 442,
+            "negativeTargets": 430,
+            "tiedTargets": 328
+          },
+          "development": {
+            "meanDelta": -0.00571,
+            "se": 0.05754,
+            "ci95": [
+              -0.11849,
+              0.10706
+            ],
+            "positiveTargets": 247,
+            "negativeTargets": 267,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.09,
+            "se": 0.06673,
+            "ci95": [
+              -0.04079,
+              0.22079
+            ],
+            "positiveTargets": 195,
+            "negativeTargets": 163,
+            "tiedTargets": 142
+          }
+        },
+        "numerone": null
+      },
+      "balancedLowHigh": {
+        "label": "balancedLowHigh",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00667,
+          "expected": 5,
+          "delta": 0.00667,
+          "se": 0.03399,
+          "ci95": [
+            4.94005,
+            5.07328
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5,
+          "expected": 5,
+          "delta": 0,
+          "se": 0.04471,
+          "ci95": [
+            4.91237,
+            5.08763
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.016,
+          "expected": 5,
+          "delta": 0.016,
+          "se": 0.05235,
+          "ci95": [
+            4.91339,
+            5.11861
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00583,
+            "se": 0.04369,
+            "ci95": [
+              -0.09147,
+              0.07981
+            ],
+            "positiveTargets": 429,
+            "negativeTargets": 440,
+            "tiedTargets": 331
+          },
+          "development": {
+            "meanDelta": -0.04143,
+            "se": 0.05768,
+            "ci95": [
+              -0.15448,
+              0.07162
+            ],
+            "positiveTargets": 251,
+            "negativeTargets": 277,
+            "tiedTargets": 172
+          },
+          "holdout": {
+            "meanDelta": 0.044,
+            "se": 0.06691,
+            "ci95": [
+              -0.08715,
+              0.17515
+            ],
+            "positiveTargets": 178,
+            "negativeTargets": 163,
+            "tiedTargets": 159
+          }
+        },
+        "numerone": null
+      },
+      "hour": {
+        "label": "hour",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.9375,
+          "expected": 5,
+          "delta": -0.0625,
+          "se": 0.03345,
+          "ci95": [
+            4.87193,
+            5.00307
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.91714,
+          "expected": 5,
+          "delta": -0.08286,
+          "se": 0.04325,
+          "ci95": [
+            4.83238,
+            5.00191
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.966,
+          "expected": 5,
+          "delta": -0.034,
+          "se": 0.05276,
+          "ci95": [
+            4.8626,
+            5.0694
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.075,
+            "se": 0.04196,
+            "ci95": [
+              -0.15724,
+              0.00724
+            ],
+            "positiveTargets": 405,
+            "negativeTargets": 461,
+            "tiedTargets": 334
+          },
+          "development": {
+            "meanDelta": -0.12429,
+            "se": 0.05342,
+            "ci95": [
+              -0.22898,
+              -0.01959
+            ],
+            "positiveTargets": 233,
+            "negativeTargets": 280,
+            "tiedTargets": 187
+          },
+          "holdout": {
+            "meanDelta": -0.006,
+            "se": 0.06739,
+            "ci95": [
+              -0.13808,
+              0.12608
+            ],
+            "positiveTargets": 172,
+            "negativeTargets": 181,
+            "tiedTargets": 147
+          }
+        },
+        "numerone": null
+      },
+      "hourrecent": {
+        "label": "hourrecent",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0125,
+          "expected": 5,
+          "delta": 0.0125,
+          "se": 0.03247,
+          "ci95": [
+            4.94886,
+            5.07614
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.04143,
+          "expected": 5,
+          "delta": 0.04143,
+          "se": 0.04279,
+          "ci95": [
+            4.95756,
+            5.12529
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.972,
+          "expected": 5,
+          "delta": -0.028,
+          "se": 0.04983,
+          "ci95": [
+            4.87433,
+            5.06967
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0,
+            "se": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "positiveTargets": 0,
+            "negativeTargets": 0,
+            "tiedTargets": 1200
+          },
+          "development": {
+            "meanDelta": 0,
+            "se": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "positiveTargets": 0,
+            "negativeTargets": 0,
+            "tiedTargets": 700
+          },
+          "holdout": {
+            "meanDelta": 0,
+            "se": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "positiveTargets": 0,
+            "negativeTargets": 0,
+            "tiedTargets": 500
+          }
+        },
+        "numerone": null
+      },
+      "weekday": {
+        "label": "weekday",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.9575,
+          "expected": 5,
+          "delta": -0.0425,
+          "se": 0.03385,
+          "ci95": [
+            4.89115,
+            5.02385
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.93286,
+          "expected": 5,
+          "delta": -0.06714,
+          "se": 0.04502,
+          "ci95": [
+            4.84461,
+            5.0211
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.992,
+          "expected": 5,
+          "delta": -0.008,
+          "se": 0.05128,
+          "ci95": [
+            4.8915,
+            5.0925
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.055,
+            "se": 0.04484,
+            "ci95": [
+              -0.14288,
+              0.03288
+            ],
+            "positiveTargets": 420,
+            "negativeTargets": 478,
+            "tiedTargets": 302
+          },
+          "development": {
+            "meanDelta": -0.10857,
+            "se": 0.05939,
+            "ci95": [
+              -0.22497,
+              0.00783
+            ],
+            "positiveTargets": 242,
+            "negativeTargets": 288,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": 0.02,
+            "se": 0.06824,
+            "ci95": [
+              -0.11375,
+              0.15375
+            ],
+            "positiveTargets": 178,
+            "negativeTargets": 190,
+            "tiedTargets": 132
+          }
+        },
+        "numerone": null
+      },
+      "weekdayrecent": {
+        "label": "weekdayrecent",
+        "all": {
+          "targets": 1200,
+          "meanHits": 4.99167,
+          "expected": 5,
+          "delta": -0.00833,
+          "se": 0.03364,
+          "ci95": [
+            4.92574,
+            5.05759
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.99143,
+          "expected": 5,
+          "delta": -0.00857,
+          "se": 0.0448,
+          "ci95": [
+            4.90362,
+            5.07923
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.992,
+          "expected": 5,
+          "delta": -0.008,
+          "se": 0.05088,
+          "ci95": [
+            4.89227,
+            5.09173
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.02083,
+            "se": 0.04536,
+            "ci95": [
+              -0.10974,
+              0.06807
+            ],
+            "positiveTargets": 450,
+            "negativeTargets": 460,
+            "tiedTargets": 290
+          },
+          "development": {
+            "meanDelta": -0.05,
+            "se": 0.0605,
+            "ci95": [
+              -0.16859,
+              0.06859
+            ],
+            "positiveTargets": 257,
+            "negativeTargets": 283,
+            "tiedTargets": 160
+          },
+          "holdout": {
+            "meanDelta": 0.02,
+            "se": 0.06841,
+            "ci95": [
+              -0.11409,
+              0.15409
+            ],
+            "positiveTargets": 193,
+            "negativeTargets": 177,
+            "tiedTargets": 130
+          }
+        },
+        "numerone": null
+      },
+      "month": {
+        "label": "month",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00417,
+          "expected": 5,
+          "delta": 0.00417,
+          "se": 0.03182,
+          "ci95": [
+            4.9418,
+            5.06654
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.99,
+          "expected": 5,
+          "delta": -0.01,
+          "se": 0.0416,
+          "ci95": [
+            4.90846,
+            5.07154
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.024,
+          "expected": 5,
+          "delta": 0.024,
+          "se": 0.04943,
+          "ci95": [
+            4.92711,
+            5.12089
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00833,
+            "se": 0.04517,
+            "ci95": [
+              -0.09687,
+              0.0802
+            ],
+            "positiveTargets": 420,
+            "negativeTargets": 454,
+            "tiedTargets": 326
+          },
+          "development": {
+            "meanDelta": -0.05143,
+            "se": 0.06055,
+            "ci95": [
+              -0.17011,
+              0.06726
+            ],
+            "positiveTargets": 242,
+            "negativeTargets": 272,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.052,
+            "se": 0.06756,
+            "ci95": [
+              -0.08041,
+              0.18441
+            ],
+            "positiveTargets": 178,
+            "negativeTargets": 182,
+            "tiedTargets": 140
+          }
+        },
+        "numerone": null
+      },
+      "monthrecent": {
+        "label": "monthrecent",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0275,
+          "expected": 5,
+          "delta": 0.0275,
+          "se": 0.03339,
+          "ci95": [
+            4.96206,
+            5.09294
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5,
+          "expected": 5,
+          "delta": 0,
+          "se": 0.04434,
+          "ci95": [
+            4.91309,
+            5.08691
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.066,
+          "expected": 5,
+          "delta": 0.066,
+          "se": 0.05068,
+          "ci95": [
+            4.96667,
+            5.16533
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.015,
+            "se": 0.04645,
+            "ci95": [
+              -0.07603,
+              0.10603
+            ],
+            "positiveTargets": 460,
+            "negativeTargets": 445,
+            "tiedTargets": 295
+          },
+          "development": {
+            "meanDelta": -0.04143,
+            "se": 0.06162,
+            "ci95": [
+              -0.1622,
+              0.07934
+            ],
+            "positiveTargets": 256,
+            "negativeTargets": 264,
+            "tiedTargets": 180
+          },
+          "holdout": {
+            "meanDelta": 0.094,
+            "se": 0.07051,
+            "ci95": [
+              -0.04421,
+              0.23221
+            ],
+            "positiveTargets": 204,
+            "negativeTargets": 181,
+            "tiedTargets": 115
+          }
+        },
+        "numerone": null
+      },
+      "intraday3": {
+        "label": "intraday3",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00833,
+          "expected": 5,
+          "delta": 0.00833,
+          "se": 0.03188,
+          "ci95": [
+            4.94586,
+            5.07081
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.98714,
+          "expected": 5,
+          "delta": -0.01286,
+          "se": 0.04165,
+          "ci95": [
+            4.9055,
+            5.06878
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.038,
+          "expected": 5,
+          "delta": 0.038,
+          "se": 0.04954,
+          "ci95": [
+            4.94091,
+            5.13509
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00417,
+            "se": 0.04623,
+            "ci95": [
+              -0.09478,
+              0.08644
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 460,
+            "tiedTargets": 291
+          },
+          "development": {
+            "meanDelta": -0.05429,
+            "se": 0.06075,
+            "ci95": [
+              -0.17336,
+              0.06479
+            ],
+            "positiveTargets": 255,
+            "negativeTargets": 275,
+            "tiedTargets": 170
+          },
+          "holdout": {
+            "meanDelta": 0.066,
+            "se": 0.0712,
+            "ci95": [
+              -0.07355,
+              0.20555
+            ],
+            "positiveTargets": 194,
+            "negativeTargets": 185,
+            "tiedTargets": 121
+          }
+        },
+        "numerone": null
+      },
+      "intraday5": {
+        "label": "intraday5",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0025,
+          "expected": 5,
+          "delta": 0.0025,
+          "se": 0.03228,
+          "ci95": [
+            4.93924,
+            5.06576
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.99429,
+          "expected": 5,
+          "delta": -0.00571,
+          "se": 0.0425,
+          "ci95": [
+            4.91098,
+            5.07759
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.014,
+          "expected": 5,
+          "delta": 0.014,
+          "se": 0.04964,
+          "ci95": [
+            4.9167,
+            5.1113
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.01,
+            "se": 0.04601,
+            "ci95": [
+              -0.10018,
+              0.08018
+            ],
+            "positiveTargets": 449,
+            "negativeTargets": 456,
+            "tiedTargets": 295
+          },
+          "development": {
+            "meanDelta": -0.04714,
+            "se": 0.06017,
+            "ci95": [
+              -0.16508,
+              0.07079
+            ],
+            "positiveTargets": 261,
+            "negativeTargets": 268,
+            "tiedTargets": 171
+          },
+          "holdout": {
+            "meanDelta": 0.042,
+            "se": 0.0714,
+            "ci95": [
+              -0.09795,
+              0.18195
+            ],
+            "positiveTargets": 188,
+            "negativeTargets": 188,
+            "tiedTargets": 124
+          }
+        },
+        "numerone": null
+      },
+      "intraday10": {
+        "label": "intraday10",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.02417,
+          "expected": 5,
+          "delta": 0.02417,
+          "se": 0.03356,
+          "ci95": [
+            4.95839,
+            5.08994
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.02571,
+          "expected": 5,
+          "delta": 0.02571,
+          "se": 0.04502,
+          "ci95": [
+            4.93748,
+            5.11395
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.022,
+          "expected": 5,
+          "delta": 0.022,
+          "se": 0.0502,
+          "ci95": [
+            4.92361,
+            5.12039
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.01167,
+            "se": 0.04667,
+            "ci95": [
+              -0.07981,
+              0.10314
+            ],
+            "positiveTargets": 463,
+            "negativeTargets": 445,
+            "tiedTargets": 292
+          },
+          "development": {
+            "meanDelta": -0.01571,
+            "se": 0.06127,
+            "ci95": [
+              -0.1358,
+              0.10437
+            ],
+            "positiveTargets": 269,
+            "negativeTargets": 259,
+            "tiedTargets": 172
+          },
+          "holdout": {
+            "meanDelta": 0.05,
+            "se": 0.07207,
+            "ci95": [
+              -0.09125,
+              0.19125
+            ],
+            "positiveTargets": 194,
+            "negativeTargets": 186,
+            "tiedTargets": 120
+          }
+        },
+        "numerone": null
+      },
+      "rolling6": {
+        "label": "rolling6",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00417,
+          "expected": 5,
+          "delta": 0.00417,
+          "se": 0.03208,
+          "ci95": [
+            4.94128,
+            5.06705
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.01286,
+          "expected": 5,
+          "delta": 0.01286,
+          "se": 0.04248,
+          "ci95": [
+            4.9296,
+            5.09611
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 4.992,
+          "expected": 5,
+          "delta": -0.008,
+          "se": 0.04896,
+          "ci95": [
+            4.89605,
+            5.08795
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.00833,
+            "se": 0.04643,
+            "ci95": [
+              -0.09934,
+              0.08267
+            ],
+            "positiveTargets": 447,
+            "negativeTargets": 458,
+            "tiedTargets": 295
+          },
+          "development": {
+            "meanDelta": -0.02857,
+            "se": 0.06091,
+            "ci95": [
+              -0.14796,
+              0.09082
+            ],
+            "positiveTargets": 270,
+            "negativeTargets": 265,
+            "tiedTargets": 165
+          },
+          "holdout": {
+            "meanDelta": 0.02,
+            "se": 0.07179,
+            "ci95": [
+              -0.1207,
+              0.1607
+            ],
+            "positiveTargets": 177,
+            "negativeTargets": 193,
+            "tiedTargets": 130
+          }
+        },
+        "numerone": null
+      },
+      "rolling24": {
+        "label": "rolling24",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.06333,
+          "expected": 5,
+          "delta": 0.06333,
+          "se": 0.03336,
+          "ci95": [
+            4.99795,
+            5.12872
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 5.09,
+          "expected": 5,
+          "delta": 0.09,
+          "se": 0.044,
+          "ci95": [
+            5.00376,
+            5.17624
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.026,
+          "expected": 5,
+          "delta": 0.026,
+          "se": 0.05115,
+          "ci95": [
+            4.92575,
+            5.12625
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.05083,
+            "se": 0.04578,
+            "ci95": [
+              -0.0389,
+              0.14057
+            ],
+            "positiveTargets": 448,
+            "negativeTargets": 435,
+            "tiedTargets": 317
+          },
+          "development": {
+            "meanDelta": 0.04857,
+            "se": 0.06103,
+            "ci95": [
+              -0.07104,
+              0.16819
+            ],
+            "positiveTargets": 260,
+            "negativeTargets": 254,
+            "tiedTargets": 186
+          },
+          "holdout": {
+            "meanDelta": 0.054,
+            "se": 0.06916,
+            "ci95": [
+              -0.08156,
+              0.18956
+            ],
+            "positiveTargets": 188,
+            "negativeTargets": 181,
+            "tiedTargets": 131
+          }
+        },
+        "numerone": null
+      },
+      "rolling72": {
+        "label": "rolling72",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.0025,
+          "expected": 5,
+          "delta": 0.0025,
+          "se": 0.03306,
+          "ci95": [
+            4.93769,
+            5.06731
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.98286,
+          "expected": 5,
+          "delta": -0.01714,
+          "se": 0.0441,
+          "ci95": [
+            4.89641,
+            5.0693
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.03,
+          "expected": 5,
+          "delta": 0.03,
+          "se": 0.04987,
+          "ci95": [
+            4.93225,
+            5.12775
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.01,
+            "se": 0.04568,
+            "ci95": [
+              -0.09953,
+              0.07953
+            ],
+            "positiveTargets": 440,
+            "negativeTargets": 464,
+            "tiedTargets": 296
+          },
+          "development": {
+            "meanDelta": -0.05857,
+            "se": 0.06019,
+            "ci95": [
+              -0.17654,
+              0.0594
+            ],
+            "positiveTargets": 243,
+            "negativeTargets": 281,
+            "tiedTargets": 176
+          },
+          "holdout": {
+            "meanDelta": 0.058,
+            "se": 0.07008,
+            "ci95": [
+              -0.07936,
+              0.19536
+            ],
+            "positiveTargets": 197,
+            "negativeTargets": 183,
+            "tiedTargets": 120
+          }
+        },
+        "numerone": null
+      },
+      "rolling168": {
+        "label": "rolling168",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.00167,
+          "expected": 5,
+          "delta": 0.00167,
+          "se": 0.03265,
+          "ci95": [
+            4.93767,
+            5.06566
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.97143,
+          "expected": 5,
+          "delta": -0.02857,
+          "se": 0.04244,
+          "ci95": [
+            4.88824,
+            5.05462
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.044,
+          "expected": 5,
+          "delta": 0.044,
+          "se": 0.05108,
+          "ci95": [
+            4.94388,
+            5.14412
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": -0.01083,
+            "se": 0.04609,
+            "ci95": [
+              -0.10118,
+              0.07951
+            ],
+            "positiveTargets": 442,
+            "negativeTargets": 469,
+            "tiedTargets": 289
+          },
+          "development": {
+            "meanDelta": -0.07,
+            "se": 0.05993,
+            "ci95": [
+              -0.18747,
+              0.04747
+            ],
+            "positiveTargets": 243,
+            "negativeTargets": 281,
+            "tiedTargets": 176
+          },
+          "holdout": {
+            "meanDelta": 0.072,
+            "se": 0.072,
+            "ci95": [
+              -0.06912,
+              0.21312
+            ],
+            "positiveTargets": 199,
+            "negativeTargets": 188,
+            "tiedTargets": 113
+          }
+        },
+        "numerone": null
+      },
+      "rolling720": {
+        "label": "rolling720",
+        "all": {
+          "targets": 1200,
+          "meanHits": 5.02,
+          "expected": 5,
+          "delta": 0.02,
+          "se": 0.03363,
+          "ci95": [
+            4.95408,
+            5.08592
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "meanHits": 4.98,
+          "expected": 5,
+          "delta": -0.02,
+          "se": 0.04429,
+          "ci95": [
+            4.8932,
+            5.0668
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "meanHits": 5.076,
+          "expected": 5,
+          "delta": 0.076,
+          "se": 0.05163,
+          "ci95": [
+            4.9748,
+            5.1772
+          ]
+        },
+        "vsStatusQuo": {
+          "all": {
+            "meanDelta": 0.0075,
+            "se": 0.0451,
+            "ci95": [
+              -0.0809,
+              0.0959
+            ],
+            "positiveTargets": 455,
+            "negativeTargets": 457,
+            "tiedTargets": 288
+          },
+          "development": {
+            "meanDelta": -0.06143,
+            "se": 0.0595,
+            "ci95": [
+              -0.17805,
+              0.0552
+            ],
+            "positiveTargets": 251,
+            "negativeTargets": 272,
+            "tiedTargets": 177
+          },
+          "holdout": {
+            "meanDelta": 0.104,
+            "se": 0.06896,
+            "ci95": [
+              -0.03117,
+              0.23917
+            ],
+            "positiveTargets": 204,
+            "negativeTargets": 185,
+            "tiedTargets": 111
+          }
+        },
+        "numerone": null
+      }
+    },
+    "challengerRanking": [
+      {
+        "id": "analog8",
+        "holdoutMean": 5.112,
+        "holdoutDeltaVsStatusQuo": 0.14,
+        "developmentDeltaVsStatusQuo": -0.00286,
+        "holdoutPairedCI": [
+          0.00623,
+          0.27377
+        ]
+      },
+      {
+        "id": "repeat8",
+        "holdoutMean": 5.108,
+        "holdoutDeltaVsStatusQuo": 0.136,
+        "developmentDeltaVsStatusQuo": -0.00429,
+        "holdoutPairedCI": [
+          -0.00222,
+          0.27422
+        ]
+      },
+      {
+        "id": "transition",
+        "holdoutMean": 5.094,
+        "holdoutDeltaVsStatusQuo": 0.122,
+        "developmentDeltaVsStatusQuo": -0.10286,
+        "holdoutPairedCI": [
+          -0.02065,
+          0.26465
+        ]
+      },
+      {
+        "id": "delayRecent",
+        "holdoutMean": 5.084,
+        "holdoutDeltaVsStatusQuo": 0.112,
+        "developmentDeltaVsStatusQuo": 0.01714,
+        "holdoutPairedCI": [
+          -0.02957,
+          0.25357
+        ]
+      },
+      {
+        "id": "streak",
+        "holdoutMean": 5.084,
+        "holdoutDeltaVsStatusQuo": 0.112,
+        "developmentDeltaVsStatusQuo": 0.01714,
+        "holdoutPairedCI": [
+          -0.02957,
+          0.25357
+        ]
+      },
+      {
+        "id": "repeat10",
+        "holdoutMean": 5.084,
+        "holdoutDeltaVsStatusQuo": 0.112,
+        "developmentDeltaVsStatusQuo": 0.01714,
+        "holdoutPairedCI": [
+          -0.02957,
+          0.25357
+        ]
+      },
+      {
+        "id": "rolling720",
+        "holdoutMean": 5.076,
+        "holdoutDeltaVsStatusQuo": 0.104,
+        "developmentDeltaVsStatusQuo": -0.06143,
+        "holdoutPairedCI": [
+          -0.03117,
+          0.23917
+        ]
+      },
+      {
+        "id": "trendDown20",
+        "holdoutMean": 5.074,
+        "holdoutDeltaVsStatusQuo": 0.102,
+        "developmentDeltaVsStatusQuo": -0.09286,
+        "holdoutPairedCI": [
+          -0.03816,
+          0.24216
+        ]
+      },
+      {
+        "id": "recent200",
+        "holdoutMean": 5.07,
+        "holdoutDeltaVsStatusQuo": 0.098,
+        "developmentDeltaVsStatusQuo": -0.01143,
+        "holdoutPairedCI": [
+          -0.04501,
+          0.24101
+        ]
+      },
+      {
+        "id": "recent500",
+        "holdoutMean": 5.066,
+        "holdoutDeltaVsStatusQuo": 0.094,
+        "developmentDeltaVsStatusQuo": -0.06714,
+        "holdoutPairedCI": [
+          -0.0423,
+          0.2303
+        ]
+      },
+      {
+        "id": "monthrecent",
+        "holdoutMean": 5.066,
+        "holdoutDeltaVsStatusQuo": 0.094,
+        "developmentDeltaVsStatusQuo": -0.04143,
+        "holdoutPairedCI": [
+          -0.04421,
+          0.23221
+        ]
+      },
+      {
+        "id": "balancedOddEven",
+        "holdoutMean": 5.062,
+        "holdoutDeltaVsStatusQuo": 0.09,
+        "developmentDeltaVsStatusQuo": -0.00571,
+        "holdoutPairedCI": [
+          -0.04079,
+          0.22079
+        ]
+      },
+      {
+        "id": "repeat6",
+        "holdoutMean": 5.052,
+        "holdoutDeltaVsStatusQuo": 0.08,
+        "developmentDeltaVsStatusQuo": -0.01571,
+        "holdoutPairedCI": [
+          -0.04696,
+          0.20696
+        ]
+      },
+      {
+        "id": "pairRecent",
+        "holdoutMean": 5.048,
+        "holdoutDeltaVsStatusQuo": 0.076,
+        "developmentDeltaVsStatusQuo": -0.03143,
+        "holdoutPairedCI": [
+          -0.06759,
+          0.21959
+        ]
+      },
+      {
+        "id": "rolling168",
+        "holdoutMean": 5.044,
+        "holdoutDeltaVsStatusQuo": 0.072,
+        "developmentDeltaVsStatusQuo": -0.07,
+        "holdoutPairedCI": [
+          -0.06912,
+          0.21312
+        ]
+      },
+      {
+        "id": "recent100",
+        "holdoutMean": 5.042,
+        "holdoutDeltaVsStatusQuo": 0.07,
+        "developmentDeltaVsStatusQuo": -0.02286,
+        "holdoutPairedCI": [
+          -0.07399,
+          0.21399
+        ]
+      },
+      {
+        "id": "intraday3",
+        "holdoutMean": 5.038,
+        "holdoutDeltaVsStatusQuo": 0.066,
+        "developmentDeltaVsStatusQuo": -0.05429,
+        "holdoutPairedCI": [
+          -0.07355,
+          0.20555
+        ]
+      },
+      {
+        "id": "global",
+        "holdoutMean": 5.036,
+        "holdoutDeltaVsStatusQuo": 0.064,
+        "developmentDeltaVsStatusQuo": 0.01286,
+        "holdoutPairedCI": [
+          -0.06614,
+          0.19414
+        ]
+      },
+      {
+        "id": "recent50",
+        "holdoutMean": 5.036,
+        "holdoutDeltaVsStatusQuo": 0.064,
+        "developmentDeltaVsStatusQuo": -0.06429,
+        "holdoutPairedCI": [
+          -0.07328,
+          0.20128
+        ]
+      },
+      {
+        "id": "repeat2",
+        "holdoutMean": 5.036,
+        "holdoutDeltaVsStatusQuo": 0.064,
+        "developmentDeltaVsStatusQuo": 0.01286,
+        "holdoutPairedCI": [
+          -0.06614,
+          0.19414
+        ]
+      },
+      {
+        "id": "exclude2",
+        "holdoutMean": 5.036,
+        "holdoutDeltaVsStatusQuo": 0.064,
+        "developmentDeltaVsStatusQuo": 0.01286,
+        "holdoutPairedCI": [
+          -0.06614,
+          0.19414
+        ]
+      },
+      {
+        "id": "repeat4",
+        "holdoutMean": 5.034,
+        "holdoutDeltaVsStatusQuo": 0.062,
+        "developmentDeltaVsStatusQuo": 0.00429,
+        "holdoutPairedCI": [
+          -0.06868,
+          0.19268
+        ]
+      },
+      {
+        "id": "exclude4",
+        "holdoutMean": 5.03,
+        "holdoutDeltaVsStatusQuo": 0.058,
+        "developmentDeltaVsStatusQuo": 0.02714,
+        "holdoutPairedCI": [
+          -0.07198,
+          0.18798
+        ]
+      },
+      {
+        "id": "rolling72",
+        "holdoutMean": 5.03,
+        "holdoutDeltaVsStatusQuo": 0.058,
+        "developmentDeltaVsStatusQuo": -0.05857,
+        "holdoutPairedCI": [
+          -0.07936,
+          0.19536
+        ]
+      },
+      {
+        "id": "recent10",
+        "holdoutMean": 5.026,
+        "holdoutDeltaVsStatusQuo": 0.054,
+        "developmentDeltaVsStatusQuo": 0,
+        "holdoutPairedCI": [
+          -0.09047,
+          0.19847
+        ]
+      },
+      {
+        "id": "rolling24",
+        "holdoutMean": 5.026,
+        "holdoutDeltaVsStatusQuo": 0.054,
+        "developmentDeltaVsStatusQuo": 0.04857,
+        "holdoutPairedCI": [
+          -0.08156,
+          0.18956
+        ]
+      },
+      {
+        "id": "exclude6",
+        "holdoutMean": 5.024,
+        "holdoutDeltaVsStatusQuo": 0.052,
+        "developmentDeltaVsStatusQuo": -0.02714,
+        "holdoutPairedCI": [
+          -0.07842,
+          0.18242
+        ]
+      },
+      {
+        "id": "month",
+        "holdoutMean": 5.024,
+        "holdoutDeltaVsStatusQuo": 0.052,
+        "developmentDeltaVsStatusQuo": -0.05143,
+        "holdoutPairedCI": [
+          -0.08041,
+          0.18441
+        ]
+      },
+      {
+        "id": "globalRecent50",
+        "holdoutMean": 5.022,
+        "holdoutDeltaVsStatusQuo": 0.05,
+        "developmentDeltaVsStatusQuo": 0.00286,
+        "holdoutPairedCI": [
+          -0.08142,
+          0.18142
+        ]
+      },
+      {
+        "id": "exclude8",
+        "holdoutMean": 5.022,
+        "holdoutDeltaVsStatusQuo": 0.05,
+        "developmentDeltaVsStatusQuo": -0.07857,
+        "holdoutPairedCI": [
+          -0.08546,
+          0.18546
+        ]
+      },
+      {
+        "id": "intraday10",
+        "holdoutMean": 5.022,
+        "holdoutDeltaVsStatusQuo": 0.05,
+        "developmentDeltaVsStatusQuo": -0.01571,
+        "holdoutPairedCI": [
+          -0.09125,
+          0.19125
+        ]
+      },
+      {
+        "id": "balancedLowHigh",
+        "holdoutMean": 5.016,
+        "holdoutDeltaVsStatusQuo": 0.044,
+        "developmentDeltaVsStatusQuo": -0.04143,
+        "holdoutPairedCI": [
+          -0.08715,
+          0.17515
+        ]
+      },
+      {
+        "id": "recent3",
+        "holdoutMean": 5.014,
+        "holdoutDeltaVsStatusQuo": 0.042,
+        "developmentDeltaVsStatusQuo": -0.04143,
+        "holdoutPairedCI": [
+          -0.09751,
+          0.18151
+        ]
+      },
+      {
+        "id": "intraday5",
+        "holdoutMean": 5.014,
+        "holdoutDeltaVsStatusQuo": 0.042,
+        "developmentDeltaVsStatusQuo": -0.04714,
+        "holdoutPairedCI": [
+          -0.09795,
+          0.18195
+        ]
+      },
+      {
+        "id": "analog10",
+        "holdoutMean": 5.006,
+        "holdoutDeltaVsStatusQuo": 0.034,
+        "developmentDeltaVsStatusQuo": -0.10143,
+        "holdoutPairedCI": [
+          -0.10409,
+          0.17209
+        ]
+      },
+      {
+        "id": "weekday",
+        "holdoutMean": 4.992,
+        "holdoutDeltaVsStatusQuo": 0.02,
+        "developmentDeltaVsStatusQuo": -0.10857,
+        "holdoutPairedCI": [
+          -0.11375,
+          0.15375
+        ]
+      },
+      {
+        "id": "weekdayrecent",
+        "holdoutMean": 4.992,
+        "holdoutDeltaVsStatusQuo": 0.02,
+        "developmentDeltaVsStatusQuo": -0.05,
+        "holdoutPairedCI": [
+          -0.11409,
+          0.15409
+        ]
+      },
+      {
+        "id": "rolling6",
+        "holdoutMean": 4.992,
+        "holdoutDeltaVsStatusQuo": 0.02,
+        "developmentDeltaVsStatusQuo": -0.02857,
+        "holdoutPairedCI": [
+          -0.1207,
+          0.1607
+        ]
+      },
+      {
+        "id": "analog9",
+        "holdoutMean": 4.98,
+        "holdoutDeltaVsStatusQuo": 0.008,
+        "developmentDeltaVsStatusQuo": -0.02429,
+        "holdoutPairedCI": [
+          -0.13228,
+          0.14828
+        ]
+      },
+      {
+        "id": "hourrecent",
+        "holdoutMean": 4.972,
+        "holdoutDeltaVsStatusQuo": 0,
+        "developmentDeltaVsStatusQuo": 0,
+        "holdoutPairedCI": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "trendUp20",
+        "holdoutMean": 4.97,
+        "holdoutDeltaVsStatusQuo": -0.002,
+        "developmentDeltaVsStatusQuo": 0.00429,
+        "holdoutPairedCI": [
+          -0.14375,
+          0.13975
+        ]
+      },
+      {
+        "id": "recent20",
+        "holdoutMean": 4.966,
+        "holdoutDeltaVsStatusQuo": -0.006,
+        "developmentDeltaVsStatusQuo": 0.00143,
+        "holdoutPairedCI": [
+          -0.14176,
+          0.12976
+        ]
+      },
+      {
+        "id": "hour",
+        "holdoutMean": 4.966,
+        "holdoutDeltaVsStatusQuo": -0.006,
+        "developmentDeltaVsStatusQuo": -0.12429,
+        "holdoutPairedCI": [
+          -0.13808,
+          0.12608
+        ]
+      },
+      {
+        "id": "recent5",
+        "holdoutMean": 4.964,
+        "holdoutDeltaVsStatusQuo": -0.008,
+        "developmentDeltaVsStatusQuo": -0.02857,
+        "holdoutPairedCI": [
+          -0.14739,
+          0.13139
+        ]
+      },
+      {
+        "id": "coldGlobal",
+        "holdoutMean": 4.964,
+        "holdoutDeltaVsStatusQuo": -0.008,
+        "developmentDeltaVsStatusQuo": -0.09571,
+        "holdoutPairedCI": [
+          -0.16208,
+          0.14608
+        ]
+      },
+      {
+        "id": "lifecycle",
+        "holdoutMean": 4.96,
+        "holdoutDeltaVsStatusQuo": -0.012,
+        "developmentDeltaVsStatusQuo": -0.00143,
+        "holdoutPairedCI": [
+          -0.14849,
+          0.12449
+        ]
+      },
+      {
+        "id": "pairGlobal",
+        "holdoutMean": 4.942,
+        "holdoutDeltaVsStatusQuo": -0.03,
+        "developmentDeltaVsStatusQuo": -0.05857,
+        "holdoutPairedCI": [
+          -0.16898,
+          0.10898
+        ]
+      },
+      {
+        "id": "returnAfterAbsent",
+        "holdoutMean": 4.938,
+        "holdoutDeltaVsStatusQuo": -0.034,
+        "developmentDeltaVsStatusQuo": 0.01429,
+        "holdoutPairedCI": [
+          -0.17029,
+          0.10229
+        ]
+      },
+      {
+        "id": "delayOverdue",
+        "holdoutMean": 4.916,
+        "holdoutDeltaVsStatusQuo": -0.056,
+        "developmentDeltaVsStatusQuo": -0.1,
+        "holdoutPairedCI": [
+          -0.19805,
+          0.08605
+        ]
+      },
+      {
+        "id": "delayVsExpected",
+        "holdoutMean": 4.916,
+        "holdoutDeltaVsStatusQuo": -0.056,
+        "developmentDeltaVsStatusQuo": -0.1,
+        "holdoutPairedCI": [
+          -0.19805,
+          0.08605
+        ]
+      },
+      {
+        "id": "antiStreak",
+        "holdoutMean": 4.916,
+        "holdoutDeltaVsStatusQuo": -0.056,
+        "developmentDeltaVsStatusQuo": -0.1,
+        "holdoutPairedCI": [
+          -0.19805,
+          0.08605
+        ]
+      },
+      {
+        "id": "exclude10",
+        "holdoutMean": 4.916,
+        "holdoutDeltaVsStatusQuo": -0.056,
+        "developmentDeltaVsStatusQuo": -0.1,
+        "holdoutPairedCI": [
+          -0.19805,
+          0.08605
+        ]
+      }
+    ],
+    "topObservedChallenger": {
+      "id": "analog8",
+      "holdoutMean": 5.112,
+      "holdoutDeltaVsStatusQuo": 0.14,
+      "developmentDeltaVsStatusQuo": -0.00286,
+      "holdoutPairedCI": [
+        0.00623,
+        0.27377
+      ]
+    },
+    "numeroneResults": {
+      "engine": {
+        "all": {
+          "targets": 1200,
+          "hits": 70,
+          "rate": 0.05833,
+          "expectedRate": 0.05,
+          "delta": 0.00833,
+          "ci95": [
+            0.04643,
+            0.07306
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 40,
+          "rate": 0.05714,
+          "expectedRate": 0.05,
+          "delta": 0.00714,
+          "ci95": [
+            0.04224,
+            0.07688
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 30,
+          "rate": 0.06,
+          "expectedRate": 0.05,
+          "delta": 0.01,
+          "ci95": [
+            0.04235,
+            0.08436
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "global": {
+        "all": {
+          "targets": 1200,
+          "hits": 58,
+          "rate": 0.04833,
+          "expectedRate": 0.05,
+          "delta": -0.00167,
+          "ci95": [
+            0.03757,
+            0.06198
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 31,
+          "rate": 0.04429,
+          "expectedRate": 0.05,
+          "delta": -0.00571,
+          "ci95": [
+            0.03137,
+            0.06217
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 27,
+          "rate": 0.054,
+          "expectedRate": 0.05,
+          "delta": 0.004,
+          "ci95": [
+            0.03737,
+            0.07743
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent3": {
+        "all": {
+          "targets": 1200,
+          "hits": 56,
+          "rate": 0.04667,
+          "expectedRate": 0.05,
+          "delta": -0.00333,
+          "ci95": [
+            0.03611,
+            0.06012
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 37,
+          "rate": 0.05286,
+          "expectedRate": 0.05,
+          "delta": 0.00286,
+          "ci95": [
+            0.03859,
+            0.07201
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 19,
+          "rate": 0.038,
+          "expectedRate": 0.05,
+          "delta": -0.012,
+          "ci95": [
+            0.02446,
+            0.05859
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent5": {
+        "all": {
+          "targets": 1200,
+          "hits": 57,
+          "rate": 0.0475,
+          "expectedRate": 0.05,
+          "delta": -0.0025,
+          "ci95": [
+            0.03684,
+            0.06105
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 34,
+          "rate": 0.04857,
+          "expectedRate": 0.05,
+          "delta": -0.00143,
+          "ci95": [
+            0.03496,
+            0.06711
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 23,
+          "rate": 0.046,
+          "expectedRate": 0.05,
+          "delta": -0.004,
+          "ci95": [
+            0.03084,
+            0.06808
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent10": {
+        "all": {
+          "targets": 1200,
+          "hits": 53,
+          "rate": 0.04417,
+          "expectedRate": 0.05,
+          "delta": -0.00583,
+          "ci95": [
+            0.03392,
+            0.05732
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 30,
+          "rate": 0.04286,
+          "expectedRate": 0.05,
+          "delta": -0.00714,
+          "ci95": [
+            0.03018,
+            0.06052
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 23,
+          "rate": 0.046,
+          "expectedRate": 0.05,
+          "delta": -0.004,
+          "ci95": [
+            0.03084,
+            0.06808
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent20": {
+        "all": {
+          "targets": 1200,
+          "hits": 61,
+          "rate": 0.05083,
+          "expectedRate": 0.05,
+          "delta": 0.00083,
+          "ci95": [
+            0.03978,
+            0.06476
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 40,
+          "rate": 0.05714,
+          "expectedRate": 0.05,
+          "delta": 0.00714,
+          "ci95": [
+            0.04224,
+            0.07688
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 21,
+          "rate": 0.042,
+          "expectedRate": 0.05,
+          "delta": -0.008,
+          "ci95": [
+            0.02763,
+            0.06335
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent50": {
+        "all": {
+          "targets": 1200,
+          "hits": 52,
+          "rate": 0.04333,
+          "expectedRate": 0.05,
+          "delta": -0.00667,
+          "ci95": [
+            0.0332,
+            0.05638
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 32,
+          "rate": 0.04571,
+          "expectedRate": 0.05,
+          "delta": -0.00429,
+          "ci95": [
+            0.03257,
+            0.06382
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 20,
+          "rate": 0.04,
+          "expectedRate": 0.05,
+          "delta": -0.01,
+          "ci95": [
+            0.02604,
+            0.06097
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent100": {
+        "all": {
+          "targets": 1200,
+          "hits": 56,
+          "rate": 0.04667,
+          "expectedRate": 0.05,
+          "delta": -0.00333,
+          "ci95": [
+            0.03611,
+            0.06012
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 35,
+          "rate": 0.05,
+          "expectedRate": 0.05,
+          "delta": 0,
+          "ci95": [
+            0.03617,
+            0.06874
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 21,
+          "rate": 0.042,
+          "expectedRate": 0.05,
+          "delta": -0.008,
+          "ci95": [
+            0.02763,
+            0.06335
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent200": {
+        "all": {
+          "targets": 1200,
+          "hits": 58,
+          "rate": 0.04833,
+          "expectedRate": 0.05,
+          "delta": -0.00167,
+          "ci95": [
+            0.03757,
+            0.06198
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 35,
+          "rate": 0.05,
+          "expectedRate": 0.05,
+          "delta": 0,
+          "ci95": [
+            0.03617,
+            0.06874
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 23,
+          "rate": 0.046,
+          "expectedRate": 0.05,
+          "delta": -0.004,
+          "ci95": [
+            0.03084,
+            0.06808
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "recent500": {
+        "all": {
+          "targets": 1200,
+          "hits": 53,
+          "rate": 0.04417,
+          "expectedRate": 0.05,
+          "delta": -0.00583,
+          "ci95": [
+            0.03392,
+            0.05732
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 25,
+          "rate": 0.03571,
+          "expectedRate": 0.05,
+          "delta": -0.01429,
+          "ci95": [
+            0.02431,
+            0.05219
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 28,
+          "rate": 0.056,
+          "expectedRate": 0.05,
+          "delta": 0.006,
+          "ci95": [
+            0.03903,
+            0.07975
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "overdue": {
+        "all": {
+          "targets": 1200,
+          "hits": 61,
+          "rate": 0.05083,
+          "expectedRate": 0.05,
+          "delta": 0.00083,
+          "ci95": [
+            0.03978,
+            0.06476
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 39,
+          "rate": 0.05571,
+          "expectedRate": 0.05,
+          "delta": 0.00571,
+          "ci95": [
+            0.04102,
+            0.07526
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 22,
+          "rate": 0.044,
+          "expectedRate": 0.05,
+          "delta": -0.006,
+          "ci95": [
+            0.02923,
+            0.06572
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "mostRecent": {
+        "all": {
+          "targets": 1200,
+          "hits": 41,
+          "rate": 0.03417,
+          "expectedRate": 0.05,
+          "delta": -0.01583,
+          "ci95": [
+            0.02528,
+            0.04602
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 26,
+          "rate": 0.03714,
+          "expectedRate": 0.05,
+          "delta": -0.01286,
+          "ci95": [
+            0.02547,
+            0.05387
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 15,
+          "rate": 0.03,
+          "expectedRate": 0.05,
+          "delta": -0.02,
+          "ci95": [
+            0.01826,
+            0.0489
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "transition": {
+        "all": {
+          "targets": 1200,
+          "hits": 58,
+          "rate": 0.04833,
+          "expectedRate": 0.05,
+          "delta": -0.00167,
+          "ci95": [
+            0.03757,
+            0.06198
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 33,
+          "rate": 0.04714,
+          "expectedRate": 0.05,
+          "delta": -0.00286,
+          "ci95": [
+            0.03376,
+            0.06547
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 25,
+          "rate": 0.05,
+          "expectedRate": 0.05,
+          "delta": 0,
+          "ci95": [
+            0.03409,
+            0.07277
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "hourrecent": {
+        "all": {
+          "targets": 1200,
+          "hits": 64,
+          "rate": 0.05333,
+          "expectedRate": 0.05,
+          "delta": 0.00333,
+          "ci95": [
+            0.04199,
+            0.06753
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 36,
+          "rate": 0.05143,
+          "expectedRate": 0.05,
+          "delta": 0.00143,
+          "ci95": [
+            0.03738,
+            0.07038
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 28,
+          "rate": 0.056,
+          "expectedRate": 0.05,
+          "delta": 0.006,
+          "ci95": [
+            0.03903,
+            0.07975
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "weekdayrecent": {
+        "all": {
+          "targets": 1200,
+          "hits": 68,
+          "rate": 0.05667,
+          "expectedRate": 0.05,
+          "delta": 0.00667,
+          "ci95": [
+            0.04494,
+            0.07122
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 43,
+          "rate": 0.06143,
+          "expectedRate": 0.05,
+          "delta": 0.01143,
+          "ci95": [
+            0.04592,
+            0.08172
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 25,
+          "rate": 0.05,
+          "expectedRate": 0.05,
+          "delta": 0,
+          "ci95": [
+            0.03409,
+            0.07277
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "monthrecent": {
+        "all": {
+          "targets": 1200,
+          "hits": 69,
+          "rate": 0.0575,
+          "expectedRate": 0.05,
+          "delta": 0.0075,
+          "ci95": [
+            0.04569,
+            0.07214
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 40,
+          "rate": 0.05714,
+          "expectedRate": 0.05,
+          "delta": 0.00714,
+          "ci95": [
+            0.04224,
+            0.07688
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 29,
+          "rate": 0.058,
+          "expectedRate": 0.05,
+          "delta": 0.008,
+          "ci95": [
+            0.04068,
+            0.08206
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "analogExact": {
+        "all": {
+          "targets": 1200,
+          "hits": 74,
+          "rate": 0.06167,
+          "expectedRate": 0.05,
+          "delta": 0.01167,
+          "ci95": [
+            0.04941,
+            0.07673
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 44,
+          "rate": 0.06286,
+          "expectedRate": 0.05,
+          "delta": 0.01286,
+          "ci95": [
+            0.04715,
+            0.08333
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 30,
+          "rate": 0.06,
+          "expectedRate": 0.05,
+          "delta": 0.01,
+          "ci95": [
+            0.04235,
+            0.08436
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      },
+      "analogNear8": {
+        "all": {
+          "targets": 1200,
+          "hits": 59,
+          "rate": 0.04917,
+          "expectedRate": 0.05,
+          "delta": -0.00083,
+          "ci95": [
+            0.03831,
+            0.0629
+          ]
+        },
+        "development": {
+          "targets": 700,
+          "hits": 37,
+          "rate": 0.05286,
+          "expectedRate": 0.05,
+          "delta": 0.00286,
+          "ci95": [
+            0.03859,
+            0.07201
+          ]
+        },
+        "holdout": {
+          "targets": 500,
+          "hits": 22,
+          "rate": 0.044,
+          "expectedRate": 0.05,
+          "delta": -0.006,
+          "ci95": [
+            0.02923,
+            0.06572
+          ]
+        },
+        "rateInterpretation": "Binary Numerone hit rate; theoretical reference 5%"
+      }
+    },
+    "numeroneChallengerRanking": [
+      {
+        "id": "analogExact",
+        "holdoutRate": 0.06,
+        "holdoutDeltaVsStatusQuo": 0,
+        "developmentDeltaVsStatusQuo": 0.005719999999999996
+      },
+      {
+        "id": "monthrecent",
+        "holdoutRate": 0.058,
+        "holdoutDeltaVsStatusQuo": -0.001999999999999995,
+        "developmentDeltaVsStatusQuo": 0
+      },
+      {
+        "id": "recent500",
+        "holdoutRate": 0.056,
+        "holdoutDeltaVsStatusQuo": -0.003999999999999997,
+        "developmentDeltaVsStatusQuo": -0.021430000000000005
+      },
+      {
+        "id": "hourrecent",
+        "holdoutRate": 0.056,
+        "holdoutDeltaVsStatusQuo": -0.003999999999999997,
+        "developmentDeltaVsStatusQuo": -0.005710000000000007
+      },
+      {
+        "id": "global",
+        "holdoutRate": 0.054,
+        "holdoutDeltaVsStatusQuo": -0.005999999999999998,
+        "developmentDeltaVsStatusQuo": -0.01285
+      },
+      {
+        "id": "transition",
+        "holdoutRate": 0.05,
+        "holdoutDeltaVsStatusQuo": -0.009999999999999995,
+        "developmentDeltaVsStatusQuo": -0.010000000000000002
+      },
+      {
+        "id": "weekdayrecent",
+        "holdoutRate": 0.05,
+        "holdoutDeltaVsStatusQuo": -0.009999999999999995,
+        "developmentDeltaVsStatusQuo": 0.004289999999999995
+      },
+      {
+        "id": "recent5",
+        "holdoutRate": 0.046,
+        "holdoutDeltaVsStatusQuo": -0.013999999999999999,
+        "developmentDeltaVsStatusQuo": -0.008570000000000001
+      },
+      {
+        "id": "recent10",
+        "holdoutRate": 0.046,
+        "holdoutDeltaVsStatusQuo": -0.013999999999999999,
+        "developmentDeltaVsStatusQuo": -0.014280000000000001
+      },
+      {
+        "id": "recent200",
+        "holdoutRate": 0.046,
+        "holdoutDeltaVsStatusQuo": -0.013999999999999999,
+        "developmentDeltaVsStatusQuo": -0.0071400000000000005
+      },
+      {
+        "id": "overdue",
+        "holdoutRate": 0.044,
+        "holdoutDeltaVsStatusQuo": -0.016,
+        "developmentDeltaVsStatusQuo": -0.0014300000000000007
+      },
+      {
+        "id": "analogNear8",
+        "holdoutRate": 0.044,
+        "holdoutDeltaVsStatusQuo": -0.016,
+        "developmentDeltaVsStatusQuo": -0.004280000000000006
+      },
+      {
+        "id": "recent20",
+        "holdoutRate": 0.042,
+        "holdoutDeltaVsStatusQuo": -0.017999999999999995,
+        "developmentDeltaVsStatusQuo": 0
+      },
+      {
+        "id": "recent100",
+        "holdoutRate": 0.042,
+        "holdoutDeltaVsStatusQuo": -0.017999999999999995,
+        "developmentDeltaVsStatusQuo": -0.0071400000000000005
+      },
+      {
+        "id": "recent50",
+        "holdoutRate": 0.04,
+        "holdoutDeltaVsStatusQuo": -0.019999999999999997,
+        "developmentDeltaVsStatusQuo": -0.011430000000000003
+      },
+      {
+        "id": "recent3",
+        "holdoutRate": 0.038,
+        "holdoutDeltaVsStatusQuo": -0.022,
+        "developmentDeltaVsStatusQuo": -0.004280000000000006
+      },
+      {
+        "id": "mostRecent",
+        "holdoutRate": 0.03,
+        "holdoutDeltaVsStatusQuo": -0.03,
+        "developmentDeltaVsStatusQuo": -0.020000000000000004
+      }
+    ],
+    "topNumeroneChallenger": {
+      "id": "analogExact",
+      "holdoutRate": 0.06,
+      "holdoutDeltaVsStatusQuo": 0,
+      "developmentDeltaVsStatusQuo": 0.005719999999999996
+    },
+    "decision": "EXPLORATORY_CHALLENGER_ONLY"
   }
 ]
